@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2021",
+    "module": "esnext",
+    "moduleResolution": "node16",
+    "lib": ["ES2021"],
+    "strict": true,
+    "esModuleInterop": true,
+    "outDir": "./dist",
+    "rootDir": "./",
+    "skipLibCheck": true,
+    "resolveJsonModule": true
+  },
+  "include": ["./hardhat.config.ts", "./contracts/**/*", "./test/**/*", "./ignition/**/*", "./artifacts/**/*.d.ts"],
+  "exclude": ["node_modules", "dist"]
+}

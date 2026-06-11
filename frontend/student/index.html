@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Assistant — Student</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">Academic Assistant</div>
+    <div class="wallet-area">
+      <span id="wallet-status" class="wallet-status disconnected">Not connected</span>
+      <button id="btn-connect" class="btn btn-primary">Connect Wallet</button>
+    </div>
+  </header>
+
+  <!-- Main layout -->
+  <main>
+    <!-- Left: Announcements feed -->
+    <section class="panel panel-announcements">
+      <h2>Announcements</h2>
+      <div id="announcements-list" class="announcement-list">
+        <p class="placeholder">Connect your wallet to view announcements.</p>
+      </div>
+    </section>
+
+    <!-- Right: Chat + Document Verifier -->
+    <aside class="panel panel-side">
+      <!-- AI Chat -->
+      <div class="chat-container">
+        <h2>AI Assistant</h2>
+        <div id="chat-messages" class="chat-messages"></div>
+        <form id="chat-form" class="chat-input-area">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Ask a question..."
+            autocomplete="off"
+            required
+            disabled
+          />
+          <button type="submit" class="btn btn-primary" id="btn-send" disabled>Send</button>
+        </form>
+      </div>
+
+      <!-- Document Verifier -->
+      <div class="verifier-container">
+        <h2>Verify Document</h2>
+        <p class="hint">Drop a file to verify its authenticity against the blockchain.</p>
+        <div
+          id="drop-zone"
+          class="drop-zone"
+          role="button"
+          tabindex="0"
+          aria-label="Drop file to verify"
+        >
+          <span>Drag &amp; drop a file here<br/>or click to select</span>
+          <input type="file" id="verify-file-input" hidden />
+        </div>
+        <div id="verify-result" class="verify-result" hidden></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Announcement detail modal -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+      <h3 id="modal-title"></h3>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

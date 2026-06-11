@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Assistant — Professor Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">Academic Assistant <span class="role-badge">Professor</span></div>
+    <div class="wallet-area">
+      <span id="wallet-status" class="wallet-status disconnected">Not connected</span>
+      <button id="btn-connect" class="btn btn-primary">Connect Wallet</button>
+    </div>
+  </header>
+
+  <!-- Tab navigation -->
+  <nav class="tab-bar">
+    <button class="tab active" data-tab="announcements">Announcements</button>
+    <button class="tab" data-tab="documents">Documents</button>
+    <button class="tab" data-tab="history">On-chain History</button>
+  </nav>
+
+  <!-- Main content -->
+  <main>
+    <!-- ── Tab: Announcements ── -->
+    <section id="tab-announcements" class="tab-content active">
+      <div class="two-col">
+        <!-- Publish form -->
+        <div class="panel">
+          <h2>Publish Announcement</h2>
+          <form id="form-announce" class="form-stack">
+            <label>
+              Title
+              <input type="text" id="ann-title" placeholder="e.g. Exam schedule update" required />
+            </label>
+            <label>
+              Content
+              <textarea id="ann-content" rows="4" placeholder="Full announcement text…" required></textarea>
+            </label>
+            <label>
+              Category
+              <input type="text" id="ann-category" placeholder="e.g. exam, general, lab" required />
+            </label>
+            <label>
+              Target Group
+              <input type="text" id="ann-group" placeholder="group-A, group-B, or 'all'" required />
+            </label>
+            <button type="submit" class="btn btn-primary" id="btn-publish" disabled>
+              Publish on Blockchain
+            </button>
+          </form>
+        </div>
+
+        <!-- Acknowledgment tracker -->
+        <div class="panel">
+          <h2>Acknowledgment Tracker</h2>
+          <div class="select-row">
+            <label>Select Announcement
+              <select id="ack-select" disabled>
+                <option value="">— Connect wallet first —</option>
+              </select>
+            </label>
+            <button class="btn btn-ghost" id="btn-refresh-ack" disabled>Refresh</button>
+          </div>
+          <div id="ack-stats" class="ack-stats hidden">
+            <div class="stat">
+              <span id="ack-count" class="stat-num">0</span>
+              <span class="stat-label">Acknowledged</span>
+            </div>
+          </div>
+          <div id="ack-table-wrap" class="table-wrap">
+            <p class="placeholder">Select an announcement to view acknowledgments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Tab: Documents ── -->
+    <section id="tab-documents" class="tab-content">
+      <div class="two-col">
+        <!-- Upload form -->
+        <div class="panel">
+          <h2>Register Document</h2>
+          <form id="form-document" class="form-stack" enctype="multipart/form-data">
+            <label>
+              File
+              <div id="doc-drop" class="drop-zone" role="button" tabindex="0">
+                <span>Drop a file or click to select</span>
+                <input type="file" id="doc-file-input" hidden required />
+              </div>
+              <span id="doc-filename" class="file-hint"></span>
+            </label>
+            <label>
+              Target Group
+              <input type="text" id="doc-group" placeholder="group-A, group-B, or 'all'" required />
+            </label>
+            <button type="submit" class="btn btn-primary" id="btn-upload" disabled>
+              Register on Blockchain
+            </button>
+          </form>
+        </div>
+
+        <!-- Verify document -->
+        <div class="panel">
+          <h2>Verify Document</h2>
+          <p class="hint">Upload any file to check if it's registered on-chain.</p>
+          <div id="verify-drop" class="drop-zone" role="button" tabindex="0">
+            <span>Drop a file here or click to verify</span>
+            <input type="file" id="verify-file-input" hidden />
+          </div>
+          <div id="verify-result" class="verify-result" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Tab: On-chain History ── -->
+    <section id="tab-history" class="tab-content">
+      <div class="panel">
+        <div class="panel-header-row">
+          <h2>On-chain Announcement Events</h2>
+          <button class="btn btn-ghost" id="btn-load-history" disabled>Load from chain</button>
+        </div>
+        <div id="history-table-wrap" class="table-wrap">
+          <p class="placeholder">Connect wallet, then click "Load from chain".</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
